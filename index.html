@@ -3,196 +3,310 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AAVANAS · Le mode d’emploi de votre van, pour vos locataires</title>
-  <meta name="claude:search" content="Site vitrine d’AAVANAS : fiches pratiques hors ligne pour les locataires de vans et camping-cars, QR code, carnet d’entretien, tarifs, équipe. Style sobre bleu marine.">
-  <meta name="description" content="Fiches pratiques, QR code hors ligne et carnet d’entretien pour les propriétaires qui louent leur van sur Yescapa ou Wikicampers. Gratuit pour commencer.">
-  <meta property="og:title" content="AAVANAS · Le mode d’emploi de votre van, pour vos locataires">
-  <meta property="og:description" content="Fiches pratiques, QR code hors ligne et carnet d’entretien pour les propriétaires qui louent leur van sur Yescapa ou Wikicampers. Gratuit pour commencer.">
+  <title>AAVANAS · Vos conseils partent avec votre van</title>
+  <meta name="description" content="Fiches pratiques, QR code hors ligne et carnet d’entretien pour les propriétaires qui louent leur van. Gratuit pour commencer.">
+  <meta property="og:title" content="AAVANAS · Vos conseils partent avec votre van">
+  <meta property="og:description" content="Fiches pratiques, QR code hors ligne et carnet d’entretien pour les propriétaires qui louent leur van. Gratuit pour commencer.">
   <meta property="og:image" content="https://skeeter-aavanas.github.io/aavanas-site/img/partage.jpg">
-  <meta property="og:url" content="https://skeeter-aavanas.github.io/aavanas-site/">
   <meta property="og:type" content="website">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="v2.css">
 </head>
 <body>
 <a class="skip" href="#contenu">Aller au contenu</a>
 
-<header class="entete">
-  <div class="wrap">
-    <a class="logo" href="index.html" aria-label="AAVANAS, accueil"><img src="img/logo-aavanas.svg" alt="AAVANAS" width="120" height="22"></a>
-    <nav aria-label="Navigation principale">
-      <a href="index.html#comment">Comment ça marche</a>
-      <a href="index.html#tarifs">Tarifs</a>
+<header class="barre" data-barre>
+  <div class="cadre barre-in">
+    <a class="logo" href="index.html" aria-label="AAVANAS, accueil"><img src="img/logo-aavanas-clair.svg" alt="AAVANAS" width="130" height="24"></a>
+    <nav class="menu" aria-label="Navigation principale">
+      <a href="#scenarios">Pourquoi</a>
+      <a href="#etapes">Comment ça marche</a>
+      <a href="#tarifs">Tarifs</a>
       <a href="qui-sommes-nous/index.html">Qui sommes-nous</a>
-      <a href="contact/index.html">Contact</a>
+      <a class="menu-connexion" href="https://aavanas.faastrack.com/?source=v2-connexion">Connexion</a>
     </nav>
-    <div class="actions">
-      <a class="connexion" href="https://aavanas.faastrack.com/">Connexion</a>
-      <a class="btn btn-marine" href="https://aavanas.faastrack.com/?source=site-entete">Créer mon compte</a>
-    </div>
+    <a class="pill pill-or petit" href="https://aavanas.faastrack.com/?source=v2-entete">Créer mon compte</a>
   </div>
 </header>
 
 <main id="contenu">
 
-<section class="hero marine">
-  <div class="wrap">
+<!-- 1. NUIT : le héro -->
+<section class="nuit hero" aria-labelledby="titre-hero">
+  <canvas class="ciel" aria-hidden="true"></canvas>
+  <svg class="faisceaux" aria-hidden="true" viewBox="0 0 1440 820" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <defs>
+      <linearGradient id="trait-or" x1="0" x2="1"><stop offset="0" class="s-or-0"/><stop offset=".5" class="s-or-vif"/><stop offset="1" class="s-or-0"/></linearGradient>
+      <linearGradient id="trait-lav" x1="0" x2="1"><stop offset="0" class="s-lav-0"/><stop offset=".5" class="s-lav"/><stop offset="1" class="s-lav-0"/></linearGradient>
+      <filter id="lueur" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+    </defs>
+    <path id="r1" class="route-base" d="M-80 790 C 240 700, 420 840, 720 760 S 1180 680, 1520 730"/>
+    <path class="route-base fine" d="M-80 830 C 300 770, 520 860, 820 800 S 1240 740, 1520 780"/>
+    <path class="route-base fine" d="M-80 740 C 200 670, 460 790, 760 710 S 1160 620, 1520 670"/>
+    <path class="eclat or" d="M-80 790 C 240 700, 420 840, 720 760 S 1180 680, 1520 730" pathLength="1000"/>
+    <path class="eclat or flou" d="M-80 790 C 240 700, 420 840, 720 760 S 1180 680, 1520 730" pathLength="1000" filter="url(#lueur)"/>
+    <path class="eclat lav" d="M-80 830 C 300 770, 520 860, 820 800 S 1240 740, 1520 780" pathLength="1000"/>
+    <path class="eclat lav lent" d="M-80 740 C 200 670, 460 790, 760 710 S 1160 620, 1520 670" pathLength="1000"/>
+    <g class="van-svg">
+      <path d="M20 -9 L110 -34 L110 14 Z" fill="url(#trait-or)" opacity=".35"/>
+      <rect x="-22" y="-17" width="44" height="16" rx="4.5" class="van-corps"/>
+      <rect x="8" y="-14" width="11" height="6.5" rx="1.6" class="van-vitre"/>
+      <rect x="-16" y="-14" width="17" height="6.5" rx="1.6" class="van-vitre" opacity=".5"/>
+      <circle cx="-12" cy="0" r="4" class="van-roue" stroke-width="1.5"/>
+      <circle cx="12" cy="0" r="4" class="van-roue" stroke-width="1.5"/>
+      <animateMotion dur="26s" repeatCount="indefinite" rotate="auto"><mpath href="#r1"/></animateMotion>
+    </g>
+  </svg>
+
+  <div class="cadre hero-grille">
     <div class="hero-texte">
-      <h1>Ils partent avec votre van. Vos conseils les accompagnent.</h1>
-      <p class="lead">Vous louez sur les plateformes ou en indépendant ?<br class="br-large"> Eau, gaz, batterie cellule, cassette WC, chauffage : partez de modèles déjà rédigés et ajoutez vos indications, vos astuces et vos photos.<br class="br-large"> Un QR code dans la cellule ouvre vos fiches, sans rien à installer, même sans réseau.</p>
-      <div class="boutons">
-        <a class="btn btn-moutarde" href="https://aavanas.faastrack.com/?source=site-hero">Écrire mes premières fiches, c’est gratuit</a>
+      <h1 id="titre-hero"><span>Ils partent avec votre van.</span> <span class="ton">Vos conseils les accompagnent.</span></h1>
+      <p class="intro">Eau, gaz, batterie cellule, cassette WC, chauffage : partez de modèles déjà rédigés et ajoutez vos indications, vos astuces et vos photos. Un QR code dans la cellule ouvre vos fiches, sans rien à installer, même sans réseau.</p>
+      <div class="actions">
+        <a class="pill pill-or" href="https://aavanas.faastrack.com/?source=v2-hero">Écrire mes premières fiches, c’est gratuit <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        <a class="pill pill-fantome" href="fiche-exemple.html">Voir une fiche, côté locataire</a>
       </div>
-      
+      <p class="mention">Pour les propriétaires qui louent sur les plateformes ou en indépendant.</p>
     </div>
-    <div class="telephone" aria-hidden="true">
-      <p class="petit">Bonjour Julien</p>
-      <p class="nom">Le Trafic</p>
-      <div class="carte-ui"><p class="petit">Prêt pour la saison</p><p class="gros">4 fiches sur 6</p><div class="barre"><span></span></div></div>
-      <div class="grille-ui">
-        <div>Eau<span>Publiée</span></div><div>Gaz<span>Publiée</span></div>
-        <div>Cassette WC<span>Publiée</span></div><div class="vide">Chauffage<span>À écrire</span></div>
+
+    <div class="ecran" aria-hidden="true">
+      <div class="ecran-in">
+        <p class="e-petit">Bonjour Julien</p>
+        <p class="e-nom">Le Trafic</p>
+        <div class="e-carte"><p class="e-petit">Prêt pour la saison</p><p class="e-gros"><span data-compte="4">4</span> fiches sur 6</p><div class="e-barre"><span></span></div></div>
+        <div class="e-grille">
+          <div>Eau<span>Publiée</span></div><div>Gaz<span>Publiée</span></div>
+          <div>Cassette WC<span>Publiée</span></div><div class="e-vide">Chauffage<span>À écrire</span></div>
+        </div>
+        <div class="e-qr"><span>QR code</span>Prêt à coller dans la cellule.</div>
       </div>
-      <div class="bientot"><span>QR code</span>Prêt à coller dans la cellule.</div>
     </div>
   </div>
 </section>
 
-<section class="section manifeste">
-  <div class="wrap">
-    <h2 class="h2">Pendant la location, ce sont vos fiches qui répondent.</h2>
-    <div class="chiffres">
-      <div><strong>1 h 30 d’explication</strong><p>puis des échanges (appels, messages…) pendant la location, sur l’eau chaude, le chauffage ou le niveau d’eau.</p></div>
-      <div><strong>6 modèles</strong><p>prêts à être adaptés à votre véhicule. Publiez-en 3 gratuitement, et jusqu’à 10 fiches avec le pack.</p></div>
-      <div><strong>Application légère</strong><p>qui s’ouvre dans le navigateur : rien à installer pour vos locataires, et des fiches accessibles hors ligne.</p></div>
+<!-- 3. JOUR : le constat -->
+<section class="jour constat" aria-labelledby="titre-constat">
+  <div class="cadre">
+    <h2 id="titre-constat" class="titre">1 h 30 d’explication au départ. <span class="ton-jour">Puis le téléphone sonne.</span></h2>
+    <p class="chapeau">Pendant la location, les mêmes questions reviennent, souvent le soir, quand vous n’êtes plus là pour montrer.</p>
+    <ol class="soucis">
+      <li><span class="s-num">01</span><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M16 4c5 7 8 11 8 15a8 8 0 0 1-16 0c0-4 3-8 8-15z"/><path d="M12 20a4 4 0 0 0 4 4"/></svg><p>L’eau chaude qui ne vient pas</p></li>
+      <li><span class="s-num">02</span><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="8" y="6" width="16" height="22" rx="3"/><path d="M12 6V3h8v3M12 14h8"/></svg><p>La cassette WC à vider sur une aire de service</p></li>
+      <li><span class="s-num">03</span><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M10 26c-3-3-3-7 0-10s3-7 0-10M17 26c-3-3-3-7 0-10s3-7 0-10M24 26c-3-3-3-7 0-10s3-7 0-10"/></svg><p>Le chauffage qui se met en sécurité</p></li>
+      <li><span class="s-num">04</span><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="4" y="10" width="22" height="14" rx="3"/><path d="M26 15h2v4h-2M9 17h5"/></svg><p>La batterie cellule à plat au réveil</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. NUIT : deux scénarios -->
+<section class="nuit scenarios" id="scenarios" aria-labelledby="titre-scenarios">
+  <div class="lignes-fond" aria-hidden="true"></div>
+  <div class="cadre">
+    <h2 id="titre-scenarios" class="titre">Le même soir, <span class="ton">deux scénarios.</span></h2>
+    <div class="scenes">
+      <figure class="scene">
+        <p class="scene-nom">Sans fiches</p>
+        <svg viewBox="0 0 360 200" role="img" aria-label="À 22 h, le locataire appelle et écrit au propriétaire pour comprendre l’eau chaude.">
+          <path id="v2-appel" class="pointille" d="M78 86 C 150 30, 210 30, 282 86"/>
+          <path id="v2-msg" class="pointille" d="M78 118 C 150 174, 210 174, 282 118"/>
+          <g class="etiquette" transform="translate(180 44)"><rect x="-30" y="-12" width="60" height="24" rx="12"/><text y="4">Appel</text></g>
+          <g class="etiquette" transform="translate(180 160)"><rect x="-36" y="-12" width="72" height="24" rx="12"/><text y="4">Message</text></g>
+          <circle class="point or" r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#v2-appel"/></animateMotion></circle>
+          <circle class="point or" r="4" opacity="0"><animateMotion dur="3.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#v2-msg"/></animateMotion><set attributeName="opacity" to="1" begin="1.2s"/></circle>
+          <g class="pers" transform="translate(50 102)"><circle r="28"/><circle class="t" cy="-7" r="6"/><path class="t" d="M-11 13 a11 9 0 0 1 22 0"/></g>
+          <g class="pers" transform="translate(310 102)"><circle r="28"/><circle class="t" cy="-7" r="6"/><path class="t" d="M-11 13 a11 9 0 0 1 22 0"/></g>
+          <text class="leg" x="50" y="150">Locataire, 22 h</text>
+          <text class="leg" x="310" y="150">Vous</text>
+        </svg>
+        <figcaption>Vous expliquez l’eau chaude au téléphone, en pleine soirée.</figcaption>
+      </figure>
+      <figure class="scene clair">
+        <p class="scene-nom">Avec AAVANAS</p>
+        <svg viewBox="0 0 360 200" role="img" aria-label="Le locataire scanne le QR code, ouvre la fiche et trouve la réponse. Le propriétaire n’est sollicité que si la fiche ne suffit pas.">
+          <path id="v2-scan" class="pointille" d="M76 120 L 134 120"/>
+          <path id="v2-lire" class="pointille" d="M186 120 L 244 120"/>
+          <path class="pointille discret" d="M270 94 C 280 60, 296 48, 318 44"/>
+          <circle class="point lav" r="4"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#v2-scan"/></animateMotion></circle>
+          <circle class="point lav" r="4" opacity="0"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite"><mpath href="#v2-lire"/></animateMotion><set attributeName="opacity" to="1" begin=".9s"/></circle>
+          <g class="pers" transform="translate(50 120)"><circle r="26"/><circle class="t" cy="-7" r="6"/><path class="t" d="M-11 13 a11 9 0 0 1 22 0"/></g>
+          <g class="pers" transform="translate(160 120)"><rect x="-26" y="-26" width="52" height="52" rx="12"/><path class="t" d="M-12 -12h9v9h-9zM3 -12h9v9h-9zM-12 3h9v9h-9zM5 5h3v3h-3zM9 9h3v3h-3z"/></g>
+          <g class="pers" transform="translate(270 120)"><rect x="-26" y="-26" width="52" height="52" rx="12"/><path class="t" d="M-10 -14h14l6 6v22h-20zM-5 -3h11M-5 3h11M-5 9h7"/></g>
+          <g class="coche" transform="translate(292 98)"><circle r="9"/><path d="M-4 0l3 3 5-6"/></g>
+          <g class="pers" transform="translate(330 40)"><circle r="16"/><circle class="t" cy="-4" r="3.6"/><path class="t" d="M-7 8 a7 6 0 0 1 14 0"/></g>
+          <text class="leg" x="50" y="166">Locataire</text>
+          <text class="leg" x="160" y="166">QR code</text>
+          <text class="leg" x="270" y="166">Fiche « Eau »</text>
+        </svg>
+        <figcaption>Votre locataire scanne, lit la fiche et trouve la réponse. Si la fiche ne suffit pas, il vous écrit.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<section class="section clair" id="comment">
-  <div class="wrap">
-    <h2 class="h2">Le mode d’emploi de votre van, en trois étapes.</h2>
-    <div class="outils">
-      <article class="outil">
-        <div class="vitrine" aria-hidden="true"><div class="mini">
-          <p class="tag">Votre van</p><p class="t">Le Trafic</p>
-          <p class="ligne">Gaz<span>Oui</span></p><p class="ligne">Batterie cellule<span>Oui</span></p><p class="ligne">WC à cassette<span>Oui</span></p><p class="ligne">Chauffage<span>Oui</span></p>
-        </div></div>
-        <h3>1. Décrivez votre van.</h3>
-        <p>Indiquez ses équipements : on vous propose les fiches qui vont avec.</p>
+<!-- 5. JOUR : étapes interactives -->
+<div id="comment" aria-hidden="true"></div>
+<section class="jour etapes" id="etapes" aria-labelledby="titre-etapes">
+  <div class="cadre">
+    <h2 id="titre-etapes" class="titre">Le mode d’emploi de votre van, <span class="ton-jour">en quatre gestes.</span></h2>
+    <div class="pas" data-pas>
+      <div class="pas-onglets" role="tablist" aria-label="Étapes">
+        <button role="tab" id="o1" aria-controls="p1" aria-selected="true"><span>01</span>Décrivez votre van</button>
+        <button role="tab" id="o2" aria-controls="p2" aria-selected="false" tabindex="-1"><span>02</span>Partagez vos astuces</button>
+        <button role="tab" id="o3" aria-controls="p3" aria-selected="false" tabindex="-1"><span>03</span>Collez le QR code</button>
+        <button role="tab" id="o4" aria-controls="p4" aria-selected="false" tabindex="-1"><span>04</span>Ils lisent, même sans réseau</button>
+      </div>
+      <div class="pas-jauge" aria-hidden="true"><span></span></div>
+      <div class="pas-panneaux">
+        <div class="panneau" role="tabpanel" id="p1" aria-labelledby="o1">
+          <div class="p-texte"><h3>Indiquez ses équipements.</h3><p>Gaz, batterie cellule, WC à cassette, chauffage : on vous propose les fiches qui vont avec votre véhicule.</p></div>
+          <div class="p-visuel" aria-hidden="true"><div class="mini"><p class="m-tag">Votre van</p><p class="m-t">Le Trafic</p><p class="m-l">Gaz<span>Oui</span></p><p class="m-l">Batterie cellule<span>Oui</span></p><p class="m-l">WC à cassette<span>Oui</span></p><p class="m-l">Chauffage<span>Oui</span></p></div></div>
+        </div>
+        <div class="panneau" role="tabpanel" id="p2" aria-labelledby="o2" hidden>
+          <div class="p-texte"><h3>Adaptez les modèles.</h3><p>Choisissez parmi 6 modèles (eau, gaz, batterie cellule, cassette WC, chauffage, départ et retour) et commencez par ceux qui vous valent le plus d’appels. Ajoutez vos mots et vos photos.</p></div>
+          <div class="p-visuel" aria-hidden="true"><div class="mini"><p class="m-tag">Cassette WC</p><p class="m-t">Vider la cassette sur une aire de service</p><p class="m-p">1. Ouvrez la trappe extérieure, côté passager.</p><p class="m-p">2. Tirez la cassette à l’horizontale.</p><div class="m-photo"></div></div></div>
+        </div>
+        <div class="panneau" role="tabpanel" id="p3" aria-labelledby="o3" hidden>
+          <div class="p-texte"><h3>Un QR code dans la cellule.</h3><p>Imprimez-le et collez-le là où vos locataires le verront : près de la porte, du chauffe-eau ou du tableau électrique.</p></div>
+          <div class="p-visuel sombre" aria-hidden="true"><div class="mini centre"><p class="m-tag">Hors connexion</p><p class="m-t">Bienvenue à bord du Trafic</p><svg width="104" height="104" viewBox="0 0 29 29" shape-rendering="crispEdges"><rect width="29" height="29" class="qr-fond"/><g class="qr-encre"><path d="M1 1h7v7H1zM21 1h7v7h-7zM1 21h7v7H1z"/></g><g class="qr-fond"><path d="M2 2h5v5H2zM22 2h5v5h-5zM2 22h5v5H2z"/></g><g class="qr-encre"><path d="M3 3h3v3H3zM23 3h3v3h-3zM3 23h3v3H3zM10 1h1v2h-1zM12 2h2v1h-2zM15 1h2v3h-2zM10 5h3v1h-3zM14 6h1v3h-1zM17 5h2v2h-2zM10 8h2v2h-2zM1 10h3v1H1zM5 10h2v2H5zM9 11h3v1H9zM13 10h4v1h-4zM18 10h2v3h-2zM21 10h3v1h-3zM25 11h3v2h-3zM2 13h2v3H2zM6 14h3v1H6zM10 13h2v2h-2zM14 13h3v2h-3zM21 13h2v2h-2zM24 15h2v2h-2zM8 16h2v2H8zM12 17h3v1h-3zM16 16h2v3h-2zM19 17h4v1h-4zM10 19h2v2h-2zM13 20h2v1h-2zM21 20h2v3h-2zM24 21h4v1h-4zM10 23h3v1h-3zM14 22h2v3h-2zM17 24h3v1h-3zM24 24h2v2h-2zM10 26h2v2h-2zM13 26h4v1h-4zM19 26h3v2h-3z"/></g></svg></div></div>
+        </div>
+        <div class="panneau" role="tabpanel" id="p4" aria-labelledby="o4" hidden>
+          <div class="p-texte"><h3>Vos locataires lisent, sans compte.</h3><p>Ils scannent : vos fiches s’ouvrent dans le navigateur, sans rien à installer, et restent lisibles au fond d’une aire sans réseau.</p><p class="lien-fiche"><a href="fiche-exemple.html">Ouvrir la fiche exemple, comme vos locataires →</a></p></div>
+          <div class="p-visuel" aria-hidden="true"><div class="mini"><p class="m-tag">Eau chaude</p><p class="m-t">Allumer le chauffe-eau</p><p class="m-p">1. Vérifiez que le gaz est ouvert.</p><p class="m-p">2. Tournez le bouton sur « Eau ».</p><p class="m-ok">Cette fiche vous a aidé ? <b>Oui</b></p></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="note-carnet">Et pour vous, un carnet d’entretien au même endroit : notez chaque révision, hivernage ou remise en route avec la date, le kilométrage et les factures numérisées.</p>
+  </div>
+</section>
+
+<!-- 6. NUIT : une location, pas à pas -->
+<section class="nuit frise-section" aria-labelledby="titre-frise">
+  <div class="lignes-fond" aria-hidden="true"></div>
+  <div class="cadre">
+    <h2 id="titre-frise" class="titre">Une location, <span class="ton">du départ au retour.</span></h2>
+    <ol class="frise" data-frise>
+      <li><p class="f-quand">La veille</p><p class="f-quoi"><b>Vos fiches sont prêtes depuis l’hiver.</b> Rien à réécrire avant chaque départ.</p></li>
+      <li><p class="f-quand">Le départ</p><p class="f-quoi"><b>Le QR code est dans la cellule.</b> Vous montrez l’essentiel, le reste est écrit.</p></li>
+      <li><p class="f-quand">22 h, sur une aire</p><p class="f-quoi"><b>Votre locataire scanne « Eau ».</b> Il trouve la réponse, même sans réseau.</p></li>
+      <li><p class="f-quand">Le retour</p><p class="f-quoi"><b>Vous notez les informations d’entretien dans le carnet.</b> Date, kilométrage, facture numérisée.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 7. JOUR : ce qui compte -->
+<section class="jour valeurs" aria-labelledby="titre-valeurs">
+  <div class="cadre">
+    <h2 id="titre-valeurs" class="titre">Ce qui compte <span class="ton-jour">pour nous.</span></h2>
+    <div class="valeurs-liste">
+      <article><svg aria-hidden="true" viewBox="0 0 120 64"><rect x="6" y="18" width="34" height="28" rx="8"/><rect x="80" y="18" width="34" height="28" rx="8"/><path class="flux-v" d="M40 32h40"/><circle class="pt" cx="60" cy="32" r="4"/></svg><h3>Compatible avec votre plateforme</h3><p>Vous continuez à louer sur Yescapa, Wikicampers ou en direct, comme avant.</p></article>
+      <article><svg aria-hidden="true" viewBox="0 0 120 64"><rect x="40" y="6" width="40" height="52" rx="8"/><path d="M52 18h16M52 28h16M52 38h10"/><circle class="pt" cx="60" cy="50" r="2.5"/></svg><h3>Rien à installer</h3><p>Ni pour vous, ni pour vos locataires : tout s’ouvre dans le navigateur.</p></article>
+      <article><svg aria-hidden="true" viewBox="0 0 120 64"><path d="M60 6l22 8v14c0 14-10 24-22 30-12-6-22-16-22-30V14z"/><path class="flux-v" d="M50 32l7 7 13-14"/></svg><h3>Vos données restent à vous</h3><p>Rien n’est revendu. Vous supprimez votre compte quand vous voulez.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 8. NUIT : tarifs -->
+<section class="nuit tarifs" id="tarifs" aria-labelledby="titre-tarifs">
+  <div class="lignes-fond" aria-hidden="true"></div>
+  <div class="cadre">
+    <h2 id="titre-tarifs" class="titre">Commencez gratuitement. <span class="ton">Toujours gratuit pour vos locataires.</span></h2>
+    <p class="note-tarifs">Pour l’instant, tout est débloqué et aucun paiement n’est demandé. Avant toute fin de la gratuité, on vous prévient par e-mail, et rien n’est prélevé sans votre accord.</p>
+    <div class="offres">
+      <article class="offre">
+        <p class="o-nom">Découverte</p>
+        <p class="o-prix">0 €</p>
+        <dl>
+          <div><dt>Fiches</dt><dd>3 fiches, au choix parmi les 6 modèles</dd></div>
+          <div><dt>Retouches</dt><dd>Une retouche par fiche après publication</dd></div>
+          <div><dt>Carnet</dt><dd>3 entrées d’entretien</dd></div>
+          <div><dt>Locataires</dt><dd>QR code hors ligne</dd></div>
+          <div><dt>Véhicule</dt><dd>1 van</dd></div>
+        </dl>
+        <a class="pill pill-fantome" href="https://aavanas.faastrack.com/?source=v2-tarifs">Créer mon compte</a>
       </article>
-      <article class="outil">
-        <div class="vitrine" aria-hidden="true"><div class="mini">
-          <p class="tag">Cassette WC</p><p class="t">Vider la cassette sur une aire de service</p>
-          <p class="l">1. Ouvrez la trappe extérieure, côté passager.</p><p class="l">2. Tirez la cassette à l’horizontale.</p><div class="photo"></div>
-        </div></div>
-        <h3>2. Partagez vos astuces.</h3>
-        <p>Choisissez parmi 6 modèles (eau, gaz, batterie cellule, cassette WC, chauffage, départ et retour) et commencez par ceux qui vous valent le plus d’appels.</p>
+      <article class="offre forte">
+        <div class="o-haut"><p class="o-nom">Pack 10 fiches</p><span class="badge">1 mois d’assistant offert</span></div>
+        <p class="o-prix">14,99 € <small>par van, payé une fois, sans abonnement</small></p>
+        <dl>
+          <div><dt>Fiches</dt><dd>Les 6 modèles, plus 4 fiches libres pour vos équipements à vous : frigo, store, panneau solaire…</dd></div>
+          <div><dt>Retouches</dt><dd>Corrections libres avant de publier, puis une retouche par fiche tous les 30 jours</dd></div>
+          <div><dt>Assistant</dt><dd>1 mois offert, à activer quand vous voulez avant le 31 mai 2027</dd></div>
+        </dl>
+        <a class="pill pill-or" href="https://aavanas.faastrack.com/?source=v2-pack">Créer mon compte</a>
       </article>
-      <article class="outil">
-        <div class="vitrine fonce" aria-hidden="true"><div class="mini centre">
-          <p class="tag">Hors connexion</p><p class="t">Bienvenue à bord du Trafic</p>
-          <svg width="104" height="104" viewBox="0 0 29 29" shape-rendering="crispEdges"><rect width="29" height="29" fill="#F2F2F0"/><g fill="#0A2845"><path d="M1 1h7v7H1zM21 1h7v7h-7zM1 21h7v7H1z"/></g><g fill="#F2F2F0"><path d="M2 2h5v5H2zM22 2h5v5h-5zM2 22h5v5H2z"/></g><g fill="#0A2845"><path d="M3 3h3v3H3zM23 3h3v3h-3zM3 23h3v3H3zM10 1h1v2h-1zM12 2h2v1h-2zM15 1h2v3h-2zM10 5h3v1h-3zM14 6h1v3h-1zM17 5h2v2h-2zM10 8h2v2h-2zM1 10h3v1H1zM5 10h2v2H5zM9 11h3v1H9zM13 10h4v1h-4zM18 10h2v3h-2zM21 10h3v1h-3zM25 11h3v2h-3zM2 13h2v3H2zM6 14h3v1H6zM10 13h2v2h-2zM14 13h3v2h-3zM21 13h2v2h-2zM24 15h2v2h-2zM8 16h2v2H8zM12 17h3v1h-3zM16 16h2v3h-2zM19 17h4v1h-4zM10 19h2v2h-2zM13 20h2v1h-2zM21 20h2v3h-2zM24 21h4v1h-4zM10 23h3v1h-3zM14 22h2v3h-2zM17 24h3v1h-3zM24 24h2v2h-2zM10 26h2v2h-2zM13 26h4v1h-4zM19 26h3v2h-3z"/></g></svg>
-          <p class="l">Sans compte, sans application à installer.</p>
-        </div></div>
-        <h3>3. Collez le QR code dans la cellule.</h3>
-        <p>Vos locataires lisent vos fiches sans compte, même au fond d’une aire sans réseau.</p>
+      <article class="offre">
+        <p class="o-nom">Assistant</p>
+        <p class="o-prix">29,99 € <small>par an, moins de 2,50 € par mois</small></p>
+        <dl>
+          <div><dt>À 22 h</dt><dd>Il pose les bonnes questions et renvoie votre locataire vers la fiche qui répond</dd></div>
+          <div><dt>Sinon</dt><dd>Il le dit à votre locataire et vous prévient, avec le détail du problème</dd></div>
+          <div><dt>Qualité</dt><dd>Plus vos fiches sont précises, plus ses réponses le sont</dd></div>
+        </dl>
+        <a class="pill pill-fantome" href="https://aavanas.faastrack.com/?source=v2-assistant">Créer mon compte</a>
       </article>
     </div>
-    <p class="rythme">Vous louez au printemps ? Écrivez vos fiches pendant l’hivernage, à votre rythme.</p>
-    <div class="carnet-liaison">
-      <div class="vitrine" aria-hidden="true"><div class="mini">
-          <p class="t">Carnet d’entretien</p>
-          <p class="ligne">Hivernage<span>12 oct. · 84 200 km</span></p>
-          <p class="ligne">Révision<span>3 sept. · 83 900 km · 289 €</span></p>
-          <p class="ligne">Flexible de gaz<span>Changé le 2 mai</span></p>
-        </div></div>
-      <p class="lead">Et pour vous, un carnet d’entretien au même endroit : notez chaque révision, hivernage ou remise en route avec la date, le kilométrage et les factures numérisées.</p>
-    </div>
-    <a class="btn btn-marine btn-centre" href="https://aavanas.faastrack.com/?source=site-comment">Créer mon compte</a>
   </div>
 </section>
 
-<section class="bleute confiance">
-  <div class="wrap">
-    <h2>Ce qui compte pour nous.</h2>
-    <div class="points">
-      <div><h3>Compatible avec votre plateforme</h3><p>Vous continuez à louer sur Yescapa ou Wikicampers, comme avant.</p></div>
-      <div><h3>Rien à installer</h3><p>Ni pour vous, ni pour vos locataires : tout s’ouvre dans le navigateur.</p></div>
-      <div><h3>Vos données restent à vous</h3><p>Rien n’est revendu. Vous supprimez votre compte quand vous voulez.</p></div>
+<!-- 9. Cercle -->
+<section class="jour cercle-section" aria-labelledby="titre-cercle">
+  <div class="cadre cercle">
+    <img src="img/cercle.webp" alt="Pictogramme du Cercle AAVANAS : six vans garés en cercle autour du A" width="140" height="140" class="cercle-img">
+    <div>
+      <h2 id="titre-cercle" class="titre petit-titre">Rejoignez <span class="ton-jour">le Cercle AAVANAS.</span></h2>
+      <p>Un groupe gratuit entre propriétaires de vans et de camping-cars pour se passer les bons plans : frais de ménage, aires de service, hivernage.</p>
+      <a class="pill pill-marine" href="https://www.facebook.com/groups/lecercleaavanas">Rejoindre le groupe</a>
     </div>
   </div>
 </section>
 
-<section class="section tarifs" id="tarifs">
-  <div class="wrap">
-    <h2 class="h2">Commencez gratuitement.</h2>
-    <p class="lead">Toujours gratuit pour vos locataires.</p>
-    <div class="offres offres-3">
-      <div class="offre">
-        <p class="nom">Découverte</p>
-        <p class="montant">0 €</p>
-        <ul><li>1 van</li><li>3 fiches pratiques, au choix parmi les 6 modèles</li><li>Une retouche par fiche après publication</li><li>QR code hors ligne</li><li>3 entrées de carnet d’entretien</li></ul>
-        <a class="btn btn-contour" href="https://aavanas.faastrack.com/?source=site-tarifs">Créer mon compte</a>
-      </div>
-      <div class="offre forte">
-        <div class="haut"><p class="nom">Pack 10 fiches</p><span class="pastille">1 mois d’assistant offert</span></div>
-        <p class="montant">14,99 € <small>par van, payé une fois, sans abonnement</small></p>
-        <p class="inclus">Tout Découverte, plus :</p>
-        <ul><li>Les 6 modèles, plus 4 fiches libres pour vos équipements à vous : frigo, store, panneau solaire…</li><li>Rédigez et corrigez librement avant de publier. Ensuite, une retouche par fiche tous les 30 jours</li><li>1 mois d’assistant offert, à activer quand vous voulez avant le 31 mai 2027</li></ul>
-        <a class="btn btn-clair" href="https://aavanas.faastrack.com/?source=site-pack">Créer mon compte</a>
-      </div>
-      <div class="offre">
-        <p class="nom">Assistant</p>
-        <p class="montant">29,99 € <small>par an, moins de 2,50 € par mois</small></p>
-        <p class="accroche">À 22 h, quand votre locataire cherche l’eau chaude, l’assistant l’aide à trouver la bonne fiche, ou vous prévient.</p>
-        <ul><li>Il pose les bonnes questions pour bien cerner le problème, puis renvoie votre locataire vers la fiche qui y répond</li><li>S’il ne trouve pas la réponse, il le dit à votre locataire et vous prévient, avec le détail du problème</li><li>Plus vos fiches sont précises, plus ses réponses le sont</li></ul>
-        <a class="btn btn-contour" href="https://aavanas.faastrack.com/?source=site-assistant">Créer mon compte</a>
-      </div>
-    </div>
-    <p class="fondateurs-note" id="phase-test">Pour l’instant, tout est débloqué et aucun paiement n’est demandé. Avant toute fin de la gratuité, on vous prévient par e-mail, et rien n’est prélevé sans votre accord.</p>
-  </div>
-</section>
-
-<section class="duo duo-seul">
-  <div class="wrap">
-    <div class="cercle">
-      <img src="img/cercle.webp" alt="Pictogramme du Cercle AAVANAS : six vans garés en cercle autour du A" width="120" height="120">
-      <div>
-        <h2>Rejoignez le Cercle AAVANAS</h2>
-        <p>Un groupe gratuit entre propriétaires de vans et de camping-cars pour se passer les bons plans : frais de ménage, aires de service, hivernage.</p>
-        <a href="https://www.facebook.com/groups/lecercleaavanas">Rejoindre le groupe</a>
-      </div>
+<!-- 10. FAQ -->
+<section class="jour faq" aria-labelledby="titre-faq">
+  <div class="cadre faq-in">
+    <h2 id="titre-faq" class="titre">Vos questions, <span class="ton-jour">nos réponses.</span></h2>
+    <div class="questions">
+      <details open><summary>Est-ce compatible avec Yescapa et Wikicampers ?<i aria-hidden="true"></i></summary><p>Oui. Vous louez sur votre plateforme ou en direct ; AAVANAS sert à expliquer votre van et à suivre son entretien.</p></details>
+      <details><summary>Mon locataire doit-il installer une application ?<i aria-hidden="true"></i></summary><p>Non. Il scanne le QR code : vos fiches s’ouvrent dans son navigateur, sans compte, et restent lisibles sans réseau.</p></details>
+      <details><summary>Que contient l’offre gratuite ?<i aria-hidden="true"></i></summary><p>1 van, 3 fiches publiées (au choix parmi les 6 modèles), le QR code et 3 entrées de carnet. C’est l’offre gratuite permanente.</p></details>
+      <details><summary>Et quand la gratuité s’arrête ?<i aria-hidden="true"></i></summary><p>On vous prévient par e-mail avant. Vous gardez l’offre Découverte gratuitement et choisissez les 3 fiches qui restent publiées ; les autres et votre carnet restent enregistrés, rien n’est effacé. Rien n’est prélevé sans votre accord.</p></details>
+      <details><summary>Quelle différence entre le pack et l’assistant ?<i aria-hidden="true"></i></summary><p>Le pack, ce sont les fiches de votre van : jusqu’à 10, payées une fois par van. L’assistant, en abonnement annuel, aide vos locataires à cerner leur problème et les renvoie vers la bonne fiche ; s’il ne trouve pas, il vous prévient. Gratuit ou pack, le carnet d’entretien compte 3 entrées.</p></details>
     </div>
   </div>
 </section>
 
-<section class="section clair" id="questions">
-  <div class="wrap faq">
-    <h2 class="h2">Vos questions</h2>
-    <details open><summary>Est-ce compatible avec Yescapa et Wikicampers ?</summary><p>Oui. Vous louez sur votre plateforme ; AAVANAS sert à expliquer votre van et à suivre son entretien.</p></details>
-    <details><summary>Mon locataire doit-il installer une application ?</summary><p>Non. Il scanne le QR code : vos fiches s’ouvrent dans son navigateur, sans compte, et restent lisibles sans réseau.</p></details>
-    <details><summary>Que contient l’offre gratuite ?</summary><p>1 van, 3 fiches publiées (au choix parmi les 6 modèles), le QR code et 3 entrées de carnet. C’est l’offre gratuite permanente.</p></details>
-    <details><summary>Et quand la gratuité s’arrête ?</summary><p>On vous prévient par e-mail avant. Vous gardez l’offre Découverte gratuitement et choisissez les 3 fiches qui restent publiées ; les autres et votre carnet restent enregistrés, rien n’est effacé. Pour plus de fiches, vous achetez le pack une fois ; pour que l’assistant réponde à vos locataires, vous ajoutez l’assistant. Rien n’est prélevé sans votre accord.</p></details>
-    <details><summary>Quelle différence entre le pack et l’assistant ?</summary><p>Le pack, ce sont les fiches de votre van : jusqu’à 10, payées une fois par van, derrière votre QR code, corrigées librement avant publication, puis une retouche par fiche tous les 30 jours. L’assistant, en abonnement annuel, aide vos locataires à cerner leur problème et les renvoie vers la bonne fiche ; s’il ne trouve pas, il vous prévient avec le détail du problème. Le pack vous offre un mois d’assistant pour l’essayer, à activer quand vous voulez avant le 31 mai 2027, par exemple pour votre première location de la saison. Gratuit ou pack, le carnet d’entretien compte 3 entrées.</p></details>
-    <details><summary>Une autre question ?</summary><p><a href="contact/index.html">Nous écrire</a></p></details>
+<!-- 11. NUIT : appel final -->
+<section class="nuit final" aria-labelledby="titre-final">
+  <svg class="faisceaux bas" aria-hidden="true" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" focusable="false">
+    <path class="route-base fine" d="M-80 300 C 300 220, 560 340, 860 260 S 1260 200, 1520 240"/>
+    <path class="eclat or" d="M-80 300 C 300 220, 560 340, 860 260 S 1260 200, 1520 240" pathLength="1000"/>
+    <path class="eclat lav lent" d="M-80 340 C 300 280, 560 380, 860 310 S 1260 260, 1520 290" pathLength="1000"/>
+  </svg>
+  <div class="cadre final-in">
+    <h2 id="titre-final" class="titre grand">Votre van a aussi <span class="ton">ses astuces.</span></h2>
+    <div class="actions centre">
+      <a class="pill pill-or" href="https://aavanas.faastrack.com/?source=v2-final">Écrire mes premières fiches, c’est gratuit <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+      <a class="pill pill-fantome" href="contact/index.html">Nous écrire</a>
+    </div>
   </div>
 </section>
 
 </main>
 
 <footer class="pied">
-  <div class="wrap">
+  <div class="cadre pied-in">
     <div><img src="img/logo-aavanas-clair.svg" alt="AAVANAS" width="130" height="24"><p class="signature">Votre van fait voyager, vous aussi.</p></div>
-    <div class="liens">
-      <div><a href="index.html#comment">Comment ça marche</a><a href="index.html#tarifs">Tarifs</a><a href="qui-sommes-nous/index.html">Qui sommes-nous</a></div>
+    <div class="pied-liens">
+      <div><a href="#etapes">Comment ça marche</a><a href="#tarifs">Tarifs</a><a href="qui-sommes-nous/index.html">Qui sommes-nous</a></div>
       <div><a href="https://www.facebook.com/groups/lecercleaavanas">Le Cercle AAVANAS (groupe Facebook)</a><a class="reseau" href="https://www.facebook.com/aavanas.fr" aria-label="AAVANAS sur Facebook"><img src="img/facebook.png" alt="" width="22" height="22">AAVANAS</a><a class="reseau" href="https://www.instagram.com/aavanas.fr/" aria-label="AAVANAS sur Instagram, @aavanas.fr"><img src="img/instagram.svg" alt="" width="22" height="22">@aavanas.fr</a></div>
       <div><a href="contact/index.html">Contact</a><a href="mentions-legales/index.html">Mentions légales</a><a href="confidentialite/index.html">Confidentialité</a></div>
     </div>
   </div>
-  <p class="wrap copyright">© 2026 AAVANAS</p>
+  <p class="cadre copyright">© 2026 AAVANAS</p>
 </footer>
+
+<a class="haut" href="#contenu" aria-label="Revenir en haut de la page"><svg viewBox="0 0 48 48" aria-hidden="true"><circle class="piste" cx="24" cy="24" r="21"/><circle class="avance" cx="24" cy="24" r="21" pathLength="100"/><path d="M24 31V17M17 23l7-7 7 7"/></svg></a>
+<script src="v2.js"></script>
 </body>
 </html>
