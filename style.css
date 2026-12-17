@@ -7,7 +7,7 @@
   --marine: #222C5B; --logo: #0A2845; --marine-clair: #2C3870; --marine-trait: #3A4782;
   --gris-clair: #F2F2F0; --gris-bleute: #E4E6EE; --blanc-casse: #FBFBFA;
   --bleu-roi: #4A5FB0; --bleu-texte: #3F55A8; --lavande: #A9B8F0; --bleu-pale: #D9DFF3;
-  --moutarde: #E3B23C; --moutarde-vif: #EFC25A; --blanc: #FFFFFF; --ombre: var(--ombre); --moutarde-pale: #F7E7BF; --moutarde-texte: #8A6410;
+  --moutarde: #E3B23C; --moutarde-vif: #EFC25A; --blanc: #FFFFFF; --ombre: rgba(10, 40, 69, 0.45); --moutarde-pale: #F7E7BF; --moutarde-texte: #8A6410;
   --texte: #2A2F45; --texte-doux: #484E66; --texte-discret: #5A6078;
   --inverse: #ECEDF2; --inverse-doux: #C7CCE0; --bordure: #D5D9E4; --pointilles: #A9B0C8;
   --titre: "Bricolage Grotesque", system-ui, sans-serif;
@@ -160,6 +160,8 @@ p { margin: 0; }
 .pied a { color: var(--inverse); text-decoration: none; }
 .pied a:hover { text-decoration: underline; color: var(--blanc); }
 .pied .copyright { font-size: 13px; padding-bottom: 32px; }
+.pied a.reseau { display: inline-flex; align-items: center; gap: 10px; }
+.pied a.reseau img { flex: none; width: 22px; height: 22px; }
 
 
 /* Pages légales */
@@ -287,3 +289,30 @@ p { margin: 0; }
 .offre .inclus { font-weight: 700; color: var(--inverse); margin-bottom: -8px; }
 
 .entete .logo { display: inline-flex; align-items: center; min-height: 44px; }
+.hero .note a { color: var(--inverse); text-underline-offset: 3px; }
+.hero .note a:hover { color: var(--blanc); }
+#phase-test { scroll-margin-top: 120px; }
+.chiffres p { max-width: none; text-align: center; }
+@media (max-width: 860px) { .br-large { display: none; } }
+.hero .lead { text-align: center; }
+body { hyphens: manual; -webkit-hyphens: manual; }
+
+.chiffres > div { background: var(--blanc-casse); border: 1px solid var(--bordure); border-radius: 20px; padding: 24px; }
+
+/* Héro : maquette à côté de la présentation sur grand écran */
+@media (min-width: 861px) {
+  .hero .wrap { flex-direction: row; align-items: flex-end; gap: 48px; }
+  .hero-texte { flex: 1 1 0; width: auto; padding-bottom: 88px; }
+  .hero h1 { font-size: clamp(36px, 4.2vw, 58px); }
+  .telephone { flex: 0 0 300px; height: 480px; margin: 0; }
+  .hero .lead { max-width: none; font-size: 18px; }
+}
+
+/* Audit 17 déc. (soir) : bouton et menu sur mobile */
+.btn { text-wrap: balance; text-align: center; }
+@media (max-width: 560px) {
+  .entete nav { gap: 4px 12px; font-size: 13px; flex-wrap: nowrap; justify-content: space-between; }
+  .btn-moutarde { padding: 10px 24px; line-height: 1.3; }
+}
+.entete nav a { white-space: nowrap; }
+@media (max-width: 389px) { .entete nav { flex-wrap: wrap; justify-content: flex-start; gap: 4px 16px; } }
