@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AAVANAS · Contact</title>
+  <meta name="claude:search" content="Site vitrine d’AAVANAS : fiches pratiques hors ligne pour les locataires de vans et camping-cars, QR code, carnet d’entretien, tarifs, équipe. Style sobre bleu marine.">
+  <meta name="description" content="Une question, une idée, une remarque : écrivez à AAVANAS.">
+  <meta property="og:title" content="AAVANAS · Contact">
+  <meta property="og:description" content="Une question, une idée, une remarque : écrivez à AAVANAS.">
+  <meta property="og:image" content="img/partage.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="preload" href="../fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <div class="wrap">
+    <a class="logo" href="../index.html" aria-label="AAVANAS, accueil"><img src="../img/logo-aavanas.svg" alt="AAVANAS" width="120" height="22"></a>
+    <nav aria-label="Navigation principale">
+      <a href="../index.html#comment">Comment ça marche</a>
+      <a href="../index.html#tarifs">Tarifs</a>
+      <a href="../qui-sommes-nous/index.html">Qui sommes-nous</a>
+      <a href="../contact/index.html" aria-current="page">Contact</a>
+    </nav>
+    <div class="actions">
+      <a class="connexion" href="https://aavanas.faastrack.com/">Connexion</a>
+      <a class="btn btn-marine" href="https://aavanas.faastrack.com/?source=site-entete">Créer mon compte</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenu">
+<section class="section clair contact">
+  <div class="wrap">
+    <div class="contact-texte">
+      <h1 class="h2">Parlons de votre van.</h1>
+      <p class="lead">Une question, une idée, une remarque : écrivez-nous, Stéphane ou Vincent vous répond.</p>
+    </div>
+    <form id="form-contact" class="formulaire" novalidate>
+      <label for="nom">Nom<input id="nom" name="nom" autocomplete="name" required></label>
+      <label for="email">E-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <label for="message">Message<textarea id="message" name="message" rows="6" required></textarea></label>
+      <label class="case" for="accord"><input id="accord" name="accord" type="checkbox"><span>J’accepte qu’AAVANAS utilise ces informations pour me répondre (voir la <a href="../confidentialite/index.html">politique de confidentialité</a>).</span></label>
+      <button class="btn btn-marine" type="submit">Envoyer mon message</button>
+      <p class="petit-texte">Votre messagerie s’ouvre avec le message déjà rempli : il ne reste qu’à l’envoyer.</p>
+      <p id="retour" class="retour" role="status" hidden></p>
+      <p class="petit-texte">Pas encore de compte ? <a href="https://aavanas.faastrack.com/?source=contact">Créer mon compte</a>, c’est gratuit.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="wrap">
+    <div><img src="../img/logo-aavanas-clair.svg" alt="AAVANAS" width="130" height="24"><p class="signature">Votre van fait voyager, vous aussi.</p></div>
+    <div class="liens">
+      <div><a href="../index.html#comment">Comment ça marche</a><a href="../index.html#tarifs">Tarifs</a><a href="../qui-sommes-nous/index.html">Qui sommes-nous</a><a href="https://www.facebook.com/aavanas.fr">Facebook</a></div>
+      <div><a href="../contact/index.html">Contact</a><a href="../mentions-legales/index.html">Mentions légales</a><a href="../confidentialite/index.html">Confidentialité</a><a href="mailto:aavanas.contact@gmail.com">aavanas.contact@gmail.com</a></div>
+    </div>
+  </div>
+  <p class="wrap copyright">© 2026 AAVANAS</p>
+</footer>
+<script>
+{
+  const f = document.getElementById('form-contact');
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = (id) => document.getElementById(id).value.trim();
+    const retour = document.getElementById('retour');
+    retour.hidden = false;
+    if (!v('nom') || !/^\S+@\S+\.\S+$/.test(v('email')) || !v('message')) { retour.textContent = 'Indiquez votre nom, une adresse e-mail valide et votre message.'; return; }
+    if (!document.getElementById('accord').checked) { retour.textContent = 'Cochez la case d’accord pour que nous puissions vous répondre.'; return; }
+    const corps = ['Nom : ' + v('nom'), 'E-mail : ' + v('email'), '', v('message')].join('\n');
+    location.href = 'mailto:aavanas.contact@gmail.com?subject=' + encodeURIComponent('AAVANAS · Message du site') + '&body=' + encodeURIComponent(corps);
+    retour.textContent = 'Merci ! Envoyez le message qui vient de s’ouvrir. Rien ne s’ouvre ? Écrivez à aavanas.contact@gmail.com.';
+  });
+}
+</script>
+</body>
+</html>
