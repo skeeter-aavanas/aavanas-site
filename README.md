@@ -3,7 +3,6 @@
 Site vitrine statique (HTML + CSS, sans build, sans cookie ni traceur), sur le modèle de `nivan-site`.
 
 - `/` : accueil (propriétaires)
-- `/prestataires/` : devenir prestataire
 - `/confidentialite/` : politique de confidentialité du site
 - `/mentions-legales/` : mentions légales
 
