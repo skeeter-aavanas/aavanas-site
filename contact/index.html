@@ -31,7 +31,7 @@
     </nav>
     <div class="actions">
       <a class="connexion" href="https://aavanas.faastrack.com/login">Connexion</a>
-      <a class="btn btn-marine" href="https://aavanas.faastrack.com/signup?role=owner&amp;utm_source=site-entete">Créer mon compte</a>
+      <a class="btn btn-marine" href="../contact/index.html?offre=fiches&amp;src=site-entete">Créer mes fiches</a>
     </div>
   </div>
 </header>
@@ -40,8 +40,8 @@
 <section class="section clair contact">
   <div class="wrap">
     <div class="contact-texte">
-      <h1 class="h2">Parlons de votre van.</h1>
-      <p class="lead">Une question, une idée, une remarque : écrivez-nous, Stéphane ou Vincent vous répond.</p>
+      <h1 class="h2" id="titre-contact">Parlons de votre van.</h1>
+      <p class="lead" id="intro-contact">Une question, une idée, une remarque : écrivez-nous, Stéphane vous répond.</p>
     </div>
     <form id="form-contact" class="formulaire" novalidate>
       <label for="nom">Nom<input id="nom" name="nom" autocomplete="name" required></label>
@@ -49,9 +49,8 @@
       <label for="message">Message<textarea id="message" name="message" rows="6" required></textarea></label>
       <label class="case" for="accord"><input id="accord" name="accord" type="checkbox"><span>J’accepte qu’AAVANAS utilise ces informations pour me répondre (voir la <a href="../confidentialite/index.html">politique de confidentialité</a>).</span></label>
       <button class="btn btn-marine" type="submit">Envoyer mon message</button>
-      <p class="petit-texte">Votre messagerie s’ouvre avec le message déjà rempli : il ne reste qu’à l’envoyer.</p>
+      <p class="petit-texte">Votre messagerie s’ouvre avec le message déjà rempli : il ne reste qu’à l’envoyer. Rien ne s’ouvre ? Écrivez à <a href="mailto:contact@aavanas.fr">contact@aavanas.fr</a>.</p>
       <p id="retour" class="retour" role="status" hidden></p>
-      <p class="petit-texte">Pas encore de compte ? <a href="https://aavanas.faastrack.com/signup?role=owner&amp;utm_source=contact">Créer mon compte</a>, c’est gratuit.</p>
     </form>
   </div>
 </section>
@@ -71,6 +70,21 @@
 <script>
 {
   const f = document.getElementById('form-contact');
+  // Arrivée depuis un bouton du site : adapter le titre et préremplir le message
+  const q = new URLSearchParams(location.search);
+  const offres = {
+    fiches: ['Créons vos premières fiches.', 'Bonjour, je voudrais créer mes premières fiches gratuites pour mon van.', 'Offre Découverte'],
+    pack: ['Le pack, pour votre van.', 'Bonjour, je suis intéressé par le pack de 10 fiches à 14,99 € pour mon van.', 'Pack 10 fiches'],
+    assistant: ['L’assistant, pour vos locataires.', 'Bonjour, je suis intéressé par l’assistant à 29,99 € par an.', 'Assistant']
+  };
+  const cle = q.get('offre');
+  const offre = Object.hasOwn(offres, cle) ? offres[cle] : null;
+  const src = /^[\w-]{1,30}$/.test(q.get('src') || '') ? q.get('src') : '';
+  if (offre) {
+    document.getElementById('titre-contact').textContent = offre[0];
+    document.getElementById('intro-contact').textContent = 'Nous finalisons l’ouverture des comptes. Laissez-nous vos coordonnées : Stéphane vous répond et vous accompagne. Rien à payer pour l’instant.';
+    document.getElementById('message').value = offre[1];
+  }
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     const v = (id) => document.getElementById(id).value.trim();
@@ -78,8 +92,8 @@
     retour.hidden = false;
     if (!v('nom') || !/^\S+@\S+\.\S+$/.test(v('email')) || !v('message')) { retour.textContent = 'Indiquez votre nom, une adresse e-mail valide et votre message.'; return; }
     if (!document.getElementById('accord').checked) { retour.textContent = 'Cochez la case d’accord pour que nous puissions vous répondre.'; return; }
-    const corps = ['Nom : ' + v('nom'), 'E-mail : ' + v('email'), '', v('message')].join('\n');
-    location.href = 'mailto:contact@aavanas.fr?subject=' + encodeURIComponent('AAVANAS · Message du site') + '&body=' + encodeURIComponent(corps);
+    const corps = ['Nom : ' + v('nom'), 'E-mail : ' + v('email'), '', v('message')].concat(src ? ['', 'Origine : ' + src] : []).join('\n');
+    location.href = 'mailto:contact@aavanas.fr?subject=' + encodeURIComponent('AAVANAS · ' + (offre ? offre[2] : 'Message du site')) + '&body=' + encodeURIComponent(corps);
     retour.textContent = 'Merci ! Envoyez le message qui vient de s’ouvrir. Rien ne s’ouvre ? Écrivez à contact@aavanas.fr.';
   });
 }
