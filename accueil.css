@@ -37,7 +37,7 @@
 
 /* Le problème */
 .probleme { padding: 120px 0; }
-.probleme .chapeau { color: var(--clair-doux); }
+.probleme .chapeau { max-width: 900px; color: var(--clair-doux); text-wrap: balance; }
 .probleme .soucis li { grid-template-columns: auto 1fr; background: color-mix(in srgb, var(--nuit-2) 60%, transparent); border-color: var(--bord-nuit); }
 .probleme .soucis p { color: var(--clair); }
 .meme-soir { margin-top: 88px; text-align: center; font-size: clamp(26px, 3vw, 36px); color: var(--clair); }
