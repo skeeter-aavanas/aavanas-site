@@ -124,8 +124,42 @@
     </ul>
     <h3 class="meme-soir">22 h, le même soir</h3>
     <div class="scenes">
-      <div class="scene"><p class="scene-nom">Sans fiches</p><ul><li>Votre locataire vous appelle, un peu agacé.</li><li>Vous expliquez le chauffe-eau à distance, en plein dîner.</li><li>Même en vacances, vous restez de garde.</li></ul></div>
-      <div class="scene clair"><p class="scene-nom">Avec vos fiches à bord</p><ul><li>Il scanne, choisit « Eau chaude » et suit les étapes.</li><li>Vous finissez de dîner.</li><li>S’il reste bloqué, il sait comment vous joindre.</li></ul></div>
+      <figure class="scene">
+        <p class="scene-nom">Sans fiches</p>
+        <svg viewBox="0 0 360 200" role="img" aria-label="À 22 h, le locataire appelle et écrit au propriétaire pour comprendre l’eau chaude.">
+          <path id="v2-appel" class="pointille" d="M78 86 C 150 30, 210 30, 282 86"/>
+          <path id="v2-msg" class="pointille" d="M78 118 C 150 174, 210 174, 282 118"/>
+          <g class="etiquette" transform="translate(180 44)"><rect x="-30" y="-12" width="60" height="24" rx="12"/><text y="4">Appel</text></g>
+          <g class="etiquette" transform="translate(180 160)"><rect x="-36" y="-12" width="72" height="24" rx="12"/><text y="4">Message</text></g>
+          <circle class="point or" r="4"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#v2-appel"/></animateMotion></circle>
+          <circle class="point or" r="4" opacity="0"><animateMotion dur="3.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#v2-msg"/></animateMotion><set attributeName="opacity" to="1" begin="1.2s"/></circle>
+          <g class="pers" transform="translate(50 102)"><circle r="28"/><circle class="t" cy="-7" r="6"/><path class="t" d="M-11 13 a11 9 0 0 1 22 0"/></g>
+          <g class="pers" transform="translate(310 102)"><circle r="28"/><circle class="t" cy="-7" r="6"/><path class="t" d="M-11 13 a11 9 0 0 1 22 0"/></g>
+          <text class="leg" x="50" y="150">Locataire, 22 h</text>
+          <text class="leg" x="310" y="150">Vous</text>
+        </svg>
+        <figcaption>Vous expliquez le chauffe-eau à distance, en plein dîner. Même en vacances, vous restez de garde.</figcaption>
+      </figure>
+      <figure class="scene clair">
+        <p class="scene-nom">Avec vos fiches à bord</p>
+        <svg viewBox="0 0 360 200" role="img" aria-label="Le locataire scanne le QR code, ouvre la fiche et trouve la réponse. Le propriétaire n’est sollicité que si la fiche ne suffit pas.">
+          <path id="v2-scan" class="pointille" d="M76 120 L 134 120"/>
+          <path id="v2-lire" class="pointille" d="M186 120 L 244 120"/>
+          <path class="pointille discret" d="M270 94 C 280 60, 296 48, 318 44"/>
+          <circle class="point lav" r="4"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#v2-scan"/></animateMotion></circle>
+          <circle class="point lav" r="4" opacity="0"><animateMotion dur="1.8s" begin=".9s" repeatCount="indefinite"><mpath href="#v2-lire"/></animateMotion><set attributeName="opacity" to="1" begin=".9s"/></circle>
+          <g class="pers" transform="translate(50 120)"><circle r="26"/><circle class="t" cy="-7" r="6"/><path class="t" d="M-11 13 a11 9 0 0 1 22 0"/></g>
+          <g class="pers" transform="translate(160 120)"><rect x="-26" y="-26" width="52" height="52" rx="12"/><path class="t" d="M-12 -12h9v9h-9zM3 -12h9v9h-9zM-12 3h9v9h-9zM5 5h3v3h-3zM9 9h3v3h-3z"/></g>
+          <g class="pers" transform="translate(270 120)"><rect x="-26" y="-26" width="52" height="52" rx="12"/><path class="t" d="M-10 -14h14l6 6v22h-20zM-5 -3h11M-5 3h11M-5 9h7"/></g>
+          <g class="coche" transform="translate(292 98)"><circle r="9"/><path d="M-4 0l3 3 5-6"/></g>
+          <g class="pers" transform="translate(330 40)"><circle r="16"/><circle class="t" cy="-4" r="3.6"/><path class="t" d="M-7 8 a7 6 0 0 1 14 0"/></g>
+          <text class="leg" x="330" y="74">Vous</text>
+          <text class="leg" x="50" y="166">Locataire</text>
+          <text class="leg" x="160" y="166">QR code</text>
+          <text class="leg" x="270" y="166">Fiche « Eau »</text>
+        </svg>
+        <figcaption>Votre locataire scanne et suit les étapes. Vous finissez de dîner. S’il reste bloqué, il sait comment vous joindre.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -136,9 +170,9 @@
   <div class="cadre">
     <h2 id="titre-etapes" class="titre">Trois étapes, <span class="ton-jour">et votre van s’explique.</span></h2>
     <ol class="plan-liste">
-      <li><h3>Cochez vos équipements.</h3><p>Gaz, chauffage, batterie cellule, WC à cassette : on vous propose les fiches qui vont avec votre van.</p></li>
-      <li><h3>Complétez les modèles.</h3><p>Ils sont déjà rédigés. Ajoutez vos mots, vos photos, et commencez par la fiche qui vous vaut le plus de messages.</p></li>
-      <li><h3>Collez le QR code.</h3><p>Au départ, votre locataire le scanne avec vous. Ses fiches restent ensuite lisibles, même sans réseau.</p></li>
+      <li><div class="p-visuel v1" aria-hidden="true"><div class="mini"><p class="m-tag">Votre van</p><p class="m-t">Le Trafic</p><p class="m-c"><i></i>Gaz</p><p class="m-c"><i></i>Chauffage</p><p class="m-c"><i></i>Batterie cellule</p><p class="m-c"><i></i>WC à cassette</p></div></div><h3>Cochez vos équipements.</h3><p>Gaz, chauffage, batterie cellule, WC à cassette : on vous propose les fiches qui vont avec votre van.</p></li>
+      <li><div class="p-visuel v2" aria-hidden="true"><div class="mini"><p class="m-tag">Eau chaude · modèle</p><p class="m-p">1. Fermez la vanne de vidange.</p><p class="m-ajout">« C’est le bouton jaune, sous le chauffe-eau. »</p><div class="m-photo"><span>+ Votre photo</span></div><p class="m-p">2. Tournez le bouton sur « Eau ».</p></div></div><h3>Complétez les modèles.</h3><p>Ils sont déjà rédigés. Ajoutez vos mots, vos photos, et commencez par la fiche qui vous vaut le plus de messages.</p></li>
+      <li><div class="p-visuel sombre v3" aria-hidden="true"><div class="mini centre"><p class="m-tag">À coller dans la cellule</p><p class="m-t">Bienvenue à bord du Trafic</p><div class="m-qr"><svg width="104" height="104" viewBox="0 0 29 29" shape-rendering="crispEdges"><rect width="29" height="29" class="qr-fond"/><g class="qr-encre"><path d="M1 1h7v7H1zM21 1h7v7h-7zM1 21h7v7H1z"/></g><g class="qr-fond"><path d="M2 2h5v5H2zM22 2h5v5h-5zM2 22h5v5H2z"/></g><g class="qr-encre"><path d="M3 3h3v3H3zM23 3h3v3h-3zM3 23h3v3H3zM10 1h1v2h-1zM12 2h2v1h-2zM15 1h2v3h-2zM10 5h3v1h-3zM14 6h1v3h-1zM17 5h2v2h-2zM10 8h2v2h-2zM1 10h3v1H1zM5 10h2v2H5zM9 11h3v1H9zM13 10h4v1h-4zM18 10h2v3h-2zM21 10h3v1h-3zM25 11h3v2h-3zM2 13h2v3H2zM6 14h3v1H6zM10 13h2v2h-2zM14 13h3v2h-3zM21 13h2v2h-2zM24 15h2v2h-2zM8 16h2v2H8zM12 17h3v1h-3zM16 16h2v3h-2zM19 17h4v1h-4zM10 19h2v2h-2zM13 20h2v1h-2zM21 20h2v3h-2zM24 21h4v1h-4zM10 23h3v1h-3zM14 22h2v3h-2zM17 24h3v1h-3zM24 24h2v2h-2zM10 26h2v2h-2zM13 26h4v1h-4zM19 26h3v2h-3z"/></g></svg></div></div></div><h3>Collez le QR code.</h3><p>Au départ, votre locataire le scanne avec vous. Ses fiches restent ensuite lisibles, même sans réseau.</p></li>
     </ol>
     <ul class="engagements">
       <li>Vous restez sur Yescapa, Wikicampers ou en direct</li>

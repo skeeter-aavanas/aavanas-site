@@ -40,19 +40,40 @@
 .probleme .soucis p { color: var(--clair); }
 .meme-soir { margin-top: 88px; text-align: center; font-size: clamp(26px, 3vw, 36px); color: var(--clair); }
 .probleme .scenes { margin-top: 32px; }
-.scene ul { margin: 0; padding: 0 0 0 20px; display: grid; gap: 12px; font-size: 18px; color: var(--clair-doux); }
-.scene.clair ul { color: var(--clair); }
-.scene.clair li::marker { color: var(--or-vif); }
+.probleme .scene figcaption { font-size: 17px; }
+.probleme .scene.clair figcaption { color: var(--clair); }
 
 /* Le plan */
 .plan { padding: 120px 0; }
 .plan-liste { list-style: none; counter-reset: p; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
-.plan-liste li { counter-increment: p; border-top: 3px solid var(--or); padding-top: 22px; }
-.plan-liste li::before { content: counter(p); font: 700 44px/1 var(--titre); color: var(--marine); }
-.plan-liste h3 { margin-top: 14px; font-size: 25px; color: var(--marine); }
-.plan-liste p { margin-top: 10px; font-size: 17px; color: var(--encre-douce); }
+.plan-liste li { counter-increment: p; }
+.plan-liste h3::before { content: counter(p) ". "; color: var(--or-texte); }
+.plan-liste .p-visuel { height: 290px; padding: 28px 20px 0; }
+.plan-liste h3 { margin-top: 24px; font-size: 25px; color: var(--marine); }
+.plan-liste li > p { margin-top: 10px; font-size: 17px; color: var(--encre-douce); }
 .engagements { list-style: none; margin: 56px 0 0; padding: 22px 28px; border-radius: 20px; background: var(--bleute); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 28px; font-weight: 600; color: var(--marine); }
 .plan-action { margin-top: 36px; text-align: center; }
+
+/* Exemples animés des trois étapes : visibles par défaut, animés si le mouvement est accepté */
+.m-c { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--bord); font-size: 13px; font-weight: 600; color: var(--marine); }
+.m-c i { position: relative; flex: none; width: 20px; height: 20px; border-radius: 6px; background: var(--or); }
+.m-c i::after { content: ""; position: absolute; left: 7px; top: 3px; width: 5px; height: 10px; border: solid var(--nuit); border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.plan-liste .m-p { font-size: 13px; }
+.m-ajout { padding: 8px 10px; border-radius: 10px; background: var(--or-pale); color: var(--nuit); font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+.v2 .m-photo { flex: none; height: 56px; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--marine); }
+.m-qr { position: relative; overflow: hidden; padding: 6px; }
+.m-qr svg { display: block; }
+.m-qr::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 3px; border-radius: 2px; background: var(--or); box-shadow: 0 0 12px 3px color-mix(in srgb, var(--or) 55%, transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .m-c i { animation: coche 6s var(--sortie) infinite both; }
+  .m-c:nth-of-type(4) i { animation-delay: .5s; } .m-c:nth-of-type(5) i { animation-delay: 1s; } .m-c:nth-of-type(6) i { animation-delay: 1.5s; }
+  .m-ajout { animation: ajout 6s var(--sortie) infinite both; }
+  .v2 .m-photo { animation: ajout 6s .8s var(--sortie) infinite both; }
+  .m-qr::after { animation: scan 2.6s ease-in-out infinite alternate; }
+}
+@keyframes coche { 0%, 8% { transform: scale(.4); opacity: .15; } 16%, 92% { transform: none; opacity: 1; } 100% { transform: scale(.4); opacity: .15; } }
+@keyframes ajout { 0%, 8% { opacity: 0; transform: translateY(8px); } 18%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes scan { from { top: 6px; } to { top: calc(100% - 9px); } }
 
 /* Le guide */
 .guide { background: var(--bleute); padding: 96px 0; }
@@ -73,6 +94,7 @@
 .pied-quoi { margin-top: 6px; font-size: 14px; max-width: 36ch; }
 
 @media (max-width: 980px) {
+  .plan-liste li { max-width: 560px; }
   .preuve-grille, .guide-grille, .plan-liste { grid-template-columns: 1fr; gap: 40px; }
   .preuve .petit-titre, .guide .petit-titre { text-align: left; }
   .guide img { aspect-ratio: 4 / 3; }
@@ -99,11 +121,9 @@
   .meme-soir { margin-top: 48px; }
   .probleme .scenes { gap: 12px; margin-top: 22px; }
   .scene { padding: 22px 20px; border-radius: 22px; }
-  .scene ul { font-size: 17px; gap: 8px; }
   .plan-liste { margin-top: 36px; gap: 26px; }
-  .plan-liste li { padding-top: 16px; display: grid; grid-template-columns: 40px 1fr; }
-  .plan-liste li::before { font-size: 36px; grid-row: span 2; }
-  .plan-liste h3 { margin-top: 4px; }
+  .plan-liste .p-visuel { height: 268px; padding-top: 22px; }
+  .plan-liste h3 { margin-top: 16px; }
   .engagements { margin-top: 34px; padding: 18px 20px; }
   .plan-action { margin-top: 22px; }
   .offres { margin-top: 32px; gap: 12px; }
