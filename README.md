@@ -6,7 +6,7 @@ Site vitrine statique (HTML + CSS, sans build, sans cookie ni traceur), sur le m
 - `/confidentialite/` : politique de confidentialité du site
 - `/mentions-legales/` : mentions légales
 
-Les boutons « Créer mon compte » renvoient vers l'app (`https://aavanas.faastrack.com/`) avec un paramètre `?source=` pour savoir d'où vient chaque inscrit (doc 13, KPI d'acquisition). À remplacer par l'adresse définitive de l'app (par ex. `app.<domaine>`).
+Les boutons « Créer mon compte » ouvrent la création de compte de l'app (`https://aavanas.faastrack.com/signup?role=owner&utm_source=…`) ; `utm_source` sert à savoir d'où vient chaque inscrit (doc 13, KPI d'acquisition). À remplacer par l'adresse définitive de l'app (par ex. `app.<domaine>`).
 
 ## Avant la mise en ligne
 
