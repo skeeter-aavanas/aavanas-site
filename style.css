@@ -316,3 +316,6 @@ body { hyphens: manual; -webkit-hyphens: manual; }
 }
 .entete nav a { white-space: nowrap; }
 @media (max-width: 389px) { .entete nav { flex-wrap: wrap; justify-content: flex-start; gap: 4px 16px; } }
+
+/* Mobile : le menu tient sur une ligne avec la FAQ */
+@media (max-width: 620px) { .entete nav a[href$="#etapes"] { display: none; } }

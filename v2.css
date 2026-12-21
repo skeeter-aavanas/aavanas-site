@@ -307,7 +307,7 @@ a { color: inherit; }
   .pill { width: 100%; }
   .barre .pill { width: auto; }
   .menu { justify-content: space-between; column-gap: 12px; font-size: 13px; }
-  .menu a[href="#scenarios"], .menu a[href="#etapes"] { display: none; }
+  .menu a[href$="#scenarios"], .menu a[href$="#etapes"] { display: none; }
   .hero { padding-top: 140px; }
   .final { padding-bottom: 220px; }
   .final .faisceaux { top: auto; height: 200px; }
