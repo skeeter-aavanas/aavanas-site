@@ -45,8 +45,17 @@
     <form id="form-contact" class="formulaire" novalidate>
       <label for="nom">Nom<input id="nom" name="nom" autocomplete="name" required></label>
       <label for="email">E-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
+      <div class="profil" role="group" aria-labelledby="titre-profil">
+        <p class="profil-titre" id="titre-profil">Votre van en quelques touches <span>Facultatif</span></p>
+        <fieldset><legend>Combien de fois louez-vous par an ?</legend><div class="choix"><label><input type="radio" name="locations" value="Pas encore"><span>Pas encore</span></label><label><input type="radio" name="locations" value="1 à 5 fois"><span>1 à 5 fois</span></label><label><input type="radio" name="locations" value="6 à 10 fois"><span>6 à 10 fois</span></label><label><input type="radio" name="locations" value="Plus de 10 fois"><span>Plus de 10 fois</span></label></div></fieldset>
+        <fieldset><legend>Combien de véhicules ?</legend><div class="choix"><label><input type="radio" name="vehicules" value="1"><span>1</span></label><label><input type="radio" name="vehicules" value="2"><span>2</span></label><label><input type="radio" name="vehicules" value="3 ou plus"><span>3 ou plus</span></label></div></fieldset>
+        <fieldset><legend>Où louez-vous ? <span>Plusieurs choix possibles</span></legend><div class="choix"><label><input type="checkbox" name="plateformes" value="Yescapa"><span>Yescapa</span></label><label><input type="checkbox" name="plateformes" value="Wikicampers"><span>Wikicampers</span></label><label><input type="checkbox" name="plateformes" value="En direct"><span>En direct</span></label><label><input type="checkbox" name="plateformes" value="Autre"><span>Autre</span></label></div></fieldset>
+        <fieldset><legend>Sur quoi vos locataires vous contactent-ils le plus ? <span>Plusieurs choix possibles</span></legend><div class="choix"><label><input type="checkbox" name="sujets" value="Eau"><span>Eau</span></label><label><input type="checkbox" name="sujets" value="Eau chaude"><span>Eau chaude</span></label><label><input type="checkbox" name="sujets" value="Gaz"><span>Gaz</span></label><label><input type="checkbox" name="sujets" value="Chauffage"><span>Chauffage</span></label><label><input type="checkbox" name="sujets" value="Électricité"><span>Électricité</span></label><label><input type="checkbox" name="sujets" value="Cassette WC"><span>Cassette WC</span></label><label><input type="checkbox" name="sujets" value="Autre"><span>Autre</span></label></div></fieldset>
+        <fieldset><legend>Comment expliquez-vous votre van aujourd’hui ? <span>Plusieurs choix possibles</span></legend><div class="choix"><label><input type="checkbox" name="outils" value="À l’oral"><span>À l’oral</span></label><label><input type="checkbox" name="outils" value="PDF"><span>PDF</span></label><label><input type="checkbox" name="outils" value="WhatsApp"><span>WhatsApp</span></label><label><input type="checkbox" name="outils" value="Classeur"><span>Classeur</span></label><label><input type="checkbox" name="outils" value="Vidéos"><span>Vidéos</span></label></div></fieldset>
+        <label for="commune">Dans quelle commune est garé votre van ?<input id="commune" name="commune" maxlength="80" autocomplete="off"></label>
+      </div>
       <label for="message">Message<textarea id="message" name="message" rows="6" required></textarea></label>
-      <label class="case" for="accord"><input id="accord" name="accord" type="checkbox"><span>J’accepte qu’AAVANAS utilise ces informations pour me répondre (voir la <a href="../confidentialite/index.html">politique de confidentialité</a>).</span></label>
+      <label class="case" for="accord"><input id="accord" name="accord" type="checkbox"><span>J’accepte qu’AAVANAS utilise ces informations pour me répondre et mieux comprendre mes besoins (voir la <a href="../confidentialite/index.html">politique de confidentialité</a>).</span></label>
       <button class="btn btn-marine" type="submit">Envoyer mon message</button>
       <p class="petit-texte">Votre messagerie s’ouvre avec le message déjà rempli : il ne reste qu’à l’envoyer. Rien ne s’ouvre ? Écrivez à <a href="mailto:contact@aavanas.fr">contact@aavanas.fr</a>.</p>
       <p id="retour" class="retour" role="status" hidden></p>
@@ -91,7 +100,10 @@
     retour.hidden = false;
     if (!v('nom') || !/^\S+@\S+\.\S+$/.test(v('email')) || !v('message')) { retour.textContent = 'Indiquez votre nom, une adresse e-mail valide et votre message.'; return; }
     if (!document.getElementById('accord').checked) { retour.textContent = 'Cochez la case d’accord pour que nous puissions vous répondre.'; return; }
-    const corps = ['Nom : ' + v('nom'), 'E-mail : ' + v('email'), '', v('message')].concat(src ? ['', 'Origine : ' + src] : []).join('\n');
+    const choix = (n) => [...f.querySelectorAll('input[name="' + n + '"]:checked')].map((i) => i.value).join(', ');
+    const profil = [['Locations par an', choix('locations')], ['Véhicules', choix('vehicules')], ['Loue sur', choix('plateformes')], ['Sujets des appels', choix('sujets')], ['Explique avec', choix('outils')], ['Commune', v('commune')]]
+      .filter((l) => l[1]).map((l) => l[0] + ' : ' + l[1]);
+    const corps = ['Nom : ' + v('nom'), 'E-mail : ' + v('email'), '', v('message')].concat(profil.length ? ['', 'Profil'].concat(profil) : []).concat(src ? ['', 'Origine : ' + src] : []).join('\n');
     location.href = 'mailto:contact@aavanas.fr?subject=' + encodeURIComponent('AAVANAS · ' + (offre ? offre[2] : 'Message du site')) + '&body=' + encodeURIComponent(corps);
     retour.textContent = 'Merci ! Envoyez le message qui vient de s’ouvrir. Rien ne s’ouvre ? Écrivez à contact@aavanas.fr.';
   });

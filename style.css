@@ -319,3 +319,17 @@ body { hyphens: manual; -webkit-hyphens: manual; }
 
 /* Mobile : le menu tient sur une ligne avec la FAQ */
 @media (max-width: 620px) { .entete nav a[href$="#etapes"] { display: none; } }
+
+/* Contact : questions de profil facultatives */
+.profil { display: flex; flex-direction: column; gap: 20px; padding: 20px 0; border-block: 1px solid var(--bordure); }
+.profil-titre { font-weight: 700; font-size: 17px; color: var(--marine); }
+.profil-titre span, .profil legend span { font-weight: 400; font-size: 13px; color: var(--texte-discret); margin-left: 6px; }
+.profil fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.profil legend { padding: 0; margin-bottom: 10px; font-size: 14px; font-weight: 600; color: var(--marine); }
+.choix { display: flex; flex-wrap: wrap; gap: 8px; }
+.formulaire .choix label { position: relative; display: inline-flex; }
+.formulaire .choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.choix span { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 16px; border: 1.5px solid var(--bordure); border-radius: 999px; font-size: 15px; font-weight: 500; color: var(--marine); }
+.choix input:hover + span { border-color: var(--marine); }
+.choix input:checked + span { background: var(--marine); border-color: var(--marine); color: var(--blanc-casse); }
+.choix input:focus-visible + span { outline: 3px solid var(--bleu-texte); outline-offset: 2px; }
