@@ -40,7 +40,8 @@
 .probleme .chapeau { max-width: 900px; color: var(--clair-doux); text-wrap: balance; }
 .probleme .soucis li { grid-template-columns: auto 1fr; background: color-mix(in srgb, var(--nuit-2) 60%, transparent); border-color: var(--bord-nuit); }
 .probleme .soucis p { color: var(--clair); }
-.meme-soir { margin-top: 88px; text-align: center; font-size: clamp(26px, 3vw, 36px); color: var(--clair); }
+.conviction { max-width: 760px; margin: 56px auto 0; text-align: center; font: 600 clamp(20px, 2.2vw, 26px)/1.35 var(--corps); color: var(--or-pale); text-wrap: balance; }
+.meme-soir { margin-top: 80px; text-align: center; font-size: clamp(32px, 4.2vw, 54px); color: var(--clair); }
 .probleme .scenes { margin-top: 32px; }
 .probleme .scene figcaption { font-size: 17px; }
 .probleme .scene.clair figcaption { color: var(--clair); }
@@ -120,11 +121,15 @@
   .soucis { margin-top: 32px; gap: 8px; }
   .soucis li { padding: 10px 14px; border-radius: 16px; }
   .soucis svg { width: 38px; height: 38px; }
+  .conviction { margin-top: 32px; }
   .meme-soir { margin-top: 48px; }
+  .plan-liste .m-c { padding: 5px 0; }
+  .plan-liste .mini { padding-top: 18px; }
+  .plan-liste .m-t { font-size: 15px; }
   .probleme .scenes { gap: 12px; margin-top: 22px; }
   .scene { padding: 22px 20px; border-radius: 22px; }
   .plan-liste { margin-top: 36px; gap: 26px; }
-  .plan-liste .p-visuel { height: 268px; padding-top: 22px; }
+  .plan-liste .p-visuel { height: 232px; padding-top: 18px; }
   .plan-liste h3 { margin-top: 16px; }
   .engagements { margin-top: 34px; padding: 18px 20px; }
   .plan-action { margin-top: 22px; }

@@ -28,7 +28,7 @@
       <a href="qui-sommes-nous/index.html">Qui sommes-nous</a>
       <a class="menu-connexion" href="https://aavanas.faastrack.com/login">Connexion</a>
     </nav>
-    <a class="pill pill-or petit" href="https://aavanas.faastrack.com/signup?role=owner&amp;utm_source=v3-entete">Créer mon compte</a>
+    <a class="pill pill-or petit" href="https://aavanas.faastrack.com/signup?role=owner&amp;utm_source=v3-entete">Créer mes fiches</a>
   </div>
 </header>
 
@@ -124,7 +124,8 @@
       <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M10 26c-3-3-3-7 0-10s3-7 0-10M17 26c-3-3-3-7 0-10s3-7 0-10M24 26c-3-3-3-7 0-10s3-7 0-10"/></svg><p>« Le chauffage s’est arrêté. »</p></li>
       <li><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M10 13a6 6 0 0 1 12 0v13a2 2 0 0 1-2 2h-8a2 2 0 0 1-2-2zM13 7V4h6v3M10 18h12"/></svg><p>« Le gaz, il est ouvert ou pas ? »</p></li>
     </ul>
-    <h3 class="meme-soir">22 h, le même soir</h3>
+    <p class="conviction">Louer son van ne devrait pas vous obliger à rester de garde.</p>
+    <h3 class="meme-soir">22 h. <span class="ton">Vous finissez de dîner.</span></h3>
     <div class="scenes">
       <figure class="scene">
         <p class="scene-nom">Sans fiches</p>
@@ -140,7 +141,7 @@
           <text class="leg" x="50" y="150">Locataire, 22 h</text>
           <text class="leg" x="310" y="150">Vous</text>
         </svg>
-        <figcaption>Vous expliquez le chauffe-eau à distance, en plein dîner. Même en vacances, vous restez de garde.</figcaption>
+        <figcaption>Le téléphone sonne. Vous expliquez le chauffe-eau à distance, même en vacances.</figcaption>
       </figure>
       <figure class="scene clair">
         <p class="scene-nom">Avec vos fiches à bord</p>
@@ -160,13 +161,26 @@
           <text class="leg" x="160" y="166">QR code</text>
           <text class="leg" x="270" y="166">Fiche « Eau »</text>
         </svg>
-        <figcaption>Votre locataire scanne et suit les étapes. Vous finissez de dîner. S’il reste bloqué, il sait comment vous joindre.</figcaption>
+        <figcaption>Votre locataire scanne et suit les étapes. S’il reste bloqué, il sait comment vous joindre.</figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- 4. JOUR : le plan -->
+<!-- 4. JOUR : le guide -->
+<section class="guide" aria-labelledby="titre-guide">
+  <div class="cadre guide-grille">
+    <img src="img/van-stephane.webp" alt="Le van de Stéphane, garé au bord d’un lac" width="500" height="540" loading="lazy">
+    <div>
+      <h2 id="titre-guide" class="titre petit-titre">On connaît <span class="ton-jour">ce coup de fil.</span></h2>
+      <blockquote><p>Je loue mon van. À presque chaque location, on m’appelait pour l’eau chaude ou le chauffage. J’avais les réponses, mais dans ma tête, pas dans le van.</p></blockquote>
+      <p class="guide-nom"><b>Stéphane</b>, cofondateur d’AAVANAS avec Vincent, qui développe l’application</p>
+      <p class="lien-fiche"><a href="qui-sommes-nous/index.html">Lire notre histoire</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. JOUR : le plan -->
 <div id="comment" aria-hidden="true"></div>
 <section class="jour plan" id="etapes" aria-labelledby="titre-etapes">
   <div class="cadre">
@@ -185,25 +199,12 @@
   </div>
 </section>
 
-<!-- 5. JOUR : le guide -->
-<section class="guide" aria-labelledby="titre-guide">
-  <div class="cadre guide-grille">
-    <img src="img/van-stephane.webp" alt="Le van de Stéphane, garé au bord d’un lac" width="500" height="540" loading="lazy">
-    <div>
-      <h2 id="titre-guide" class="titre petit-titre">On connaît <span class="ton-jour">ce coup de fil.</span></h2>
-      <blockquote><p>Je loue mon van. À presque chaque location, on m’appelait pour l’eau chaude ou le chauffage. J’avais les réponses, mais dans ma tête, pas dans le van.</p></blockquote>
-      <p class="guide-nom"><b>Stéphane</b>, cofondateur d’AAVANAS avec Vincent, qui développe l’application</p>
-      <p class="lien-fiche"><a href="qui-sommes-nous/index.html">Lire notre histoire</a></p>
-    </div>
-  </div>
-</section>
-
 <!-- 6. NUIT : l'offre -->
 <section class="nuit tarifs" id="tarifs" aria-labelledby="titre-tarifs">
   <div class="lignes-fond" aria-hidden="true"></div>
   <div class="cadre">
-    <h2 id="titre-tarifs" class="titre">Trois fiches gratuites, <span class="ton">pour de bon.</span></h2>
-    <p class="note-tarifs">Commencez avec 3 fiches, sans rien payer. Prenez le pack ou l’assistant selon votre besoin. Vos locataires, eux, ne paient jamais.</p>
+    <h2 id="titre-tarifs" class="titre">Commencez avec 3 fiches. <span class="ton">Passez à 10 quand vous voulez.</span></h2>
+    <p class="note-tarifs">Les 3 premières sont gratuites, sans limite de durée. Prenez le pack ou l’assistant selon votre besoin. Vos locataires, eux, ne paient jamais.</p>
     <div class="offres">
       <article class="offre">
         <p class="o-nom">Découverte</p>
@@ -213,7 +214,7 @@
           <div><dt>Locataires</dt><dd>Le QR code et la lecture sans réseau</dd></div>
           <div><dt>Carnet d’entretien</dt><dd>3 entrées : hivernage, révision, remise en route…</dd></div>
         </dl>
-        <a class="pill pill-fantome" href="https://aavanas.faastrack.com/signup?role=owner&amp;utm_source=v3-tarifs">Créer mes fiches gratuitement</a>
+        <a class="pill pill-fantome" href="https://aavanas.faastrack.com/signup?role=owner&amp;utm_source=v3-tarifs">Créer mes premières fiches</a>
       </article>
       <article class="offre forte">
         <div class="o-haut"><p class="o-nom">Pack 10 fiches</p><span class="badge">1 mois d’assistant offert</span></div>
@@ -221,7 +222,6 @@
         <dl>
           <div><dt>Fiches</dt><dd>Les 6 modèles, plus 4 fiches libres : frigo, store, panneau solaire…</dd></div>
           <div><dt>Assistant</dt><dd>1 mois offert, à activer avant le 31 mai 2027</dd></div>
-          <div><dt>Carnet d’entretien</dt><dd>3 entrées, comme dans l’offre gratuite</dd></div>
         </dl>
         <a class="pill pill-or" href="https://aavanas.faastrack.com/signup?role=owner&amp;utm_source=v3-pack">Choisir le pack</a>
       </article>
@@ -235,7 +235,7 @@
         <a class="pill pill-fantome" href="https://aavanas.faastrack.com/signup?role=owner&amp;utm_source=v3-assistant">Choisir l’assistant</a>
       </article>
     </div>
-    <p class="o-regle">Une fiche publiée se retouche dans certaines limites : <a href="#retouches">voir le détail</a>.</p>
+    <p class="o-regle">Avec ou sans pack, le carnet d’entretien compte 3 entrées. Une fiche publiée se retouche dans certaines limites : <a href="#retouches">voir le détail</a>.</p>
   </div>
 </section>
 
