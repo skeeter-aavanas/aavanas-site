@@ -30,7 +30,7 @@
       <a href="../contact/index.html" aria-current="page">Contact</a>
     </nav>
     <div class="actions">
-      <a class="btn btn-marine" href="../contact/index.html?offre=fiches&amp;src=site-entete">Créer mes fiches</a>
+      <a class="btn btn-marine" href="../contact/index.html?offre=fiches&amp;src=site-entete">Mes 3 fiches gratuites</a>
     </div>
   </div>
 </header>
@@ -40,18 +40,15 @@
   <div class="wrap">
     <div class="contact-texte">
       <h1 class="h2" id="titre-contact">Parlons de votre van.</h1>
-      <p class="lead" id="intro-contact">Une question, une idée, une remarque : écrivez-nous, Stéphane vous répond.</p>
+      <p class="lead" id="intro-contact">Une question, une idée, une remarque : écrivez-nous, Stéphane vous répond sous 24 h.</p>
     </div>
     <form id="form-contact" class="formulaire" novalidate>
       <label for="nom">Nom<input id="nom" name="nom" autocomplete="name" required></label>
       <label for="email">E-mail<input id="email" name="email" type="email" autocomplete="email" required></label>
       <div class="profil" role="group" aria-labelledby="titre-profil">
         <p class="profil-titre" id="titre-profil">Votre van en quelques touches <span>Facultatif</span></p>
-        <fieldset><legend>Combien de fois louez-vous par an ?</legend><div class="choix"><label><input type="radio" name="locations" value="Pas encore"><span>Pas encore</span></label><label><input type="radio" name="locations" value="1 à 5 fois"><span>1 à 5 fois</span></label><label><input type="radio" name="locations" value="6 à 10 fois"><span>6 à 10 fois</span></label><label><input type="radio" name="locations" value="Plus de 10 fois"><span>Plus de 10 fois</span></label></div></fieldset>
-        <fieldset><legend>Combien de véhicules ?</legend><div class="choix"><label><input type="radio" name="vehicules" value="1"><span>1</span></label><label><input type="radio" name="vehicules" value="2"><span>2</span></label><label><input type="radio" name="vehicules" value="3 ou plus"><span>3 ou plus</span></label></div></fieldset>
-        <fieldset><legend>Où louez-vous ? <span>Plusieurs choix possibles</span></legend><div class="choix"><label><input type="checkbox" name="plateformes" value="Yescapa"><span>Yescapa</span></label><label><input type="checkbox" name="plateformes" value="Wikicampers"><span>Wikicampers</span></label><label><input type="checkbox" name="plateformes" value="En direct"><span>En direct</span></label><label><input type="checkbox" name="plateformes" value="Autre"><span>Autre</span></label></div></fieldset>
         <fieldset><legend>Sur quoi vos locataires vous contactent-ils le plus ? <span>Plusieurs choix possibles</span></legend><div class="choix"><label><input type="checkbox" name="sujets" value="Eau"><span>Eau</span></label><label><input type="checkbox" name="sujets" value="Eau chaude"><span>Eau chaude</span></label><label><input type="checkbox" name="sujets" value="Gaz"><span>Gaz</span></label><label><input type="checkbox" name="sujets" value="Chauffage"><span>Chauffage</span></label><label><input type="checkbox" name="sujets" value="Électricité"><span>Électricité</span></label><label><input type="checkbox" name="sujets" value="Cassette WC"><span>Cassette WC</span></label><label><input type="checkbox" name="sujets" value="Autre"><span>Autre</span></label></div></fieldset>
-        <fieldset><legend>Comment expliquez-vous votre van aujourd’hui ? <span>Plusieurs choix possibles</span></legend><div class="choix"><label><input type="checkbox" name="outils" value="À l’oral"><span>À l’oral</span></label><label><input type="checkbox" name="outils" value="PDF"><span>PDF</span></label><label><input type="checkbox" name="outils" value="WhatsApp"><span>WhatsApp</span></label><label><input type="checkbox" name="outils" value="Classeur"><span>Classeur</span></label><label><input type="checkbox" name="outils" value="Vidéos"><span>Vidéos</span></label></div></fieldset>
+        <fieldset><legend>Combien de fois louez-vous par an ?</legend><div class="choix"><label><input type="radio" name="locations" value="Pas encore"><span>Pas encore</span></label><label><input type="radio" name="locations" value="1 à 5 fois"><span>1 à 5 fois</span></label><label><input type="radio" name="locations" value="6 à 10 fois"><span>6 à 10 fois</span></label><label><input type="radio" name="locations" value="Plus de 10 fois"><span>Plus de 10 fois</span></label></div></fieldset>
         <label for="commune">Dans quelle commune est garé votre van ?<input id="commune" name="commune" maxlength="80" autocomplete="off"></label>
       </div>
       <label for="message">Message<textarea id="message" name="message" rows="6" required></textarea></label>
@@ -81,16 +78,17 @@
   // Arrivée depuis un bouton du site : adapter le titre et préremplir le message
   const q = new URLSearchParams(location.search);
   const offres = {
-    fiches: ['Créons vos premières fiches.', 'Bonjour, je voudrais créer mes premières fiches gratuites pour mon van.', 'Offre Découverte'],
-    pack: ['Le pack, pour votre van.', 'Bonjour, je suis intéressé par le pack de 10 fiches à 14,99 € pour mon van.', 'Pack 10 fiches'],
-    assistant: ['L’assistant, pour vos locataires.', 'Bonjour, je suis intéressé par l’assistant à 29,99 € par an.', 'Assistant']
+    fiches: ['Créons votre première fiche ensemble.', 'Bonjour, je voudrais mes 3 fiches gratuites pour mon van.', 'Offre Découverte', 'Demander mes fiches', 'prépare la fiche avec vous'],
+    pack: ['Le pack, pour votre van.', 'Bonjour, je voudrais réserver le pack de 10 fiches à 14,99 € pour mon van.', 'Pack 10 fiches', 'Réserver le pack', 'prépare vos fiches avec vous'],
+    assistant: ['L’assistant, pour vos locataires.', 'Bonjour, je voudrais réserver l’assistant à 29,99 € par an.', 'Assistant', 'Réserver l’assistant', 'prépare vos fiches avec vous']
   };
   const cle = q.get('offre');
   const offre = Object.hasOwn(offres, cle) ? offres[cle] : null;
   const src = /^[\w-]{1,30}$/.test(q.get('src') || '') ? q.get('src') : '';
   if (offre) {
     document.getElementById('titre-contact').textContent = offre[0];
-    document.getElementById('intro-contact').textContent = 'Nous finalisons l’ouverture des comptes. Laissez-nous vos coordonnées : Stéphane vous répond et vous accompagne. Rien à payer pour l’instant.';
+    document.getElementById('intro-contact').textContent = 'Dites-nous ce qui vous vaut le plus d’appels. Stéphane, qui loue aussi son van, vous répond sous 24 h et ' + offre[4] + '. Vous ne payez rien aujourd’hui.';
+    f.querySelector('button[type="submit"]').textContent = offre[3];
     document.getElementById('message').value = offre[1];
   }
   f.addEventListener('submit', (e) => {
@@ -101,7 +99,7 @@
     if (!v('nom') || !/^\S+@\S+\.\S+$/.test(v('email')) || !v('message')) { retour.textContent = 'Indiquez votre nom, une adresse e-mail valide et votre message.'; return; }
     if (!document.getElementById('accord').checked) { retour.textContent = 'Cochez la case d’accord pour que nous puissions vous répondre.'; return; }
     const choix = (n) => [...f.querySelectorAll('input[name="' + n + '"]:checked')].map((i) => i.value).join(', ');
-    const profil = [['Locations par an', choix('locations')], ['Véhicules', choix('vehicules')], ['Loue sur', choix('plateformes')], ['Sujets des appels', choix('sujets')], ['Explique avec', choix('outils')], ['Commune', v('commune')]]
+    const profil = [['Sujets des appels', choix('sujets')], ['Locations par an', choix('locations')], ['Commune', v('commune')]]
       .filter((l) => l[1]).map((l) => l[0] + ' : ' + l[1]);
     const corps = ['Nom : ' + v('nom'), 'E-mail : ' + v('email'), '', v('message')].concat(profil.length ? ['', 'Profil'].concat(profil) : []).concat(src ? ['', 'Origine : ' + src] : []).join('\n');
     location.href = 'mailto:contact@aavanas.fr?subject=' + encodeURIComponent('AAVANAS · ' + (offre ? offre[2] : 'Message du site')) + '&body=' + encodeURIComponent(corps);
