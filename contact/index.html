@@ -79,8 +79,7 @@
   const q = new URLSearchParams(location.search);
   const offres = {
     fiches: ['Créons votre première fiche ensemble.', 'Bonjour, je voudrais mes 3 fiches gratuites pour mon van.', 'Offre Découverte', 'Demander mes fiches', 'prépare la fiche avec vous'],
-    pack: ['Le pack, pour votre van.', 'Bonjour, je voudrais réserver le pack de 10 fiches à 14,99 € pour mon van.', 'Pack 10 fiches', 'Réserver le pack', 'prépare vos fiches avec vous'],
-    assistant: ['L’assistant, pour vos locataires.', 'Bonjour, je voudrais réserver l’assistant à 29,99 € par an.', 'Assistant', 'Réserver l’assistant', 'prépare vos fiches avec vous']
+    abonnement: ['L’abonnement, pour votre van.', 'Bonjour, je voudrais réserver l’abonnement à 19,99 € par an pour mon van.', 'Abonnement', 'Réserver l’abonnement', 'prépare vos fiches avec vous']
   };
   const cle = q.get('offre');
   const offre = Object.hasOwn(offres, cle) ? offres[cle] : null;

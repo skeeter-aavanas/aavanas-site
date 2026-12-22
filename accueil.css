@@ -169,3 +169,6 @@
 .faq-groupe h2 { font-size: clamp(26px, 3vw, 36px); color: var(--marine); margin-bottom: 8px; }
 .questions details { scroll-margin-top: 96px; }
 @media (max-width: 620px) { .faq-tete { padding: 116px 0 48px; } .faq-page { padding: 44px 0 64px; } .faq-groupe + .faq-groupe { margin-top: 44px; } }
+
+/* Tarifs : deux offres */
+@media (min-width: 821px) { .offres.deux { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 860px; margin-inline: auto; } }
